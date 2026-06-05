@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nirav Bhavsar — Lead iOS Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;600;700&family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080a0f;
+    --surface: #0d1117;
+    --surface2: #161b22;
+    --accent: #0a84ff;
+    --accent2: #30d158;
+    --accent3: #ff375f;
+    --gold: #ffd60a;
+    --text: #f0f6fc;
+    --muted: #8b949e;
+    --border: rgba(255,255,255,0.07);
+    --glow: rgba(10,132,255,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(10,132,255,0.5);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.3s ease;
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid transparent;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(0px);
+  }
+  nav.scrolled {
+    background: rgba(8,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom-color: var(--border);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(10,132,255,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(48,209,88,0.05) 0%, transparent 60%);
+  }
+
+  /* Floating iOS shapes */
+  .shape {
+    position: absolute;
+    border-radius: 28%;
+    border: 1px solid rgba(10,132,255,0.12);
+    animation: floatShape 8s ease-in-out infinite;
+  }
+  .shape-1 { width: 300px; height: 300px; top: 10%; right: 8%; animation-delay: 0s; }
+  .shape-2 { width: 180px; height: 180px; top: 60%; right: 20%; animation-delay: -3s; border-color: rgba(48,209,88,0.12); }
+  .shape-3 { width: 120px; height: 120px; top: 25%; right: 28%; animation-delay: -5s; border-color: rgba(255,55,95,0.1); }
+
+  @keyframes floatShape {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(10,132,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10,132,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(10,132,255,0.1);
+    border: 1px solid rgba(10,132,255,0.25);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 32px;
+    animation: fadeSlideUp 0.8s ease both;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent2);
+    box-shadow: 0 0 8px var(--accent2);
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 10vw, 120px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+    animation: fadeSlideUp 0.8s 0.1s ease both;
+  }
+  .hero-name .line1 { display: block; color: var(--text); }
+  .hero-name .line2 {
+    display: block;
+    -webkit-text-stroke: 1px rgba(10,132,255,0.6);
+    color: transparent;
+  }
+
+  .hero-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--muted);
+    margin-bottom: 20px;
+    animation: fadeSlideUp 0.8s 0.2s ease both;
+  }
+  .hero-title span { color: var(--accent); font-style: italic; }
+
+  .hero-desc {
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--muted);
+    max-width: 500px;
+    margin-bottom: 48px;
+    animation: fadeSlideUp 0.8s 0.3s ease both;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    animation: fadeSlideUp 0.8s 0.4s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(10,132,255,0.4); }
+  .btn-primary:hover::before { opacity: 1; }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    padding: 14px 24px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+    border: 1px solid var(--border);
+    transition: all 0.3s ease;
+  }
+  .btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.04); }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 60px;
+    right: 60px;
+    display: flex;
+    gap: 48px;
+    animation: fadeSlideUp 0.8s 0.5s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    line-height: 1;
+    color: var(--text);
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 120px 60px; position: relative; }
+
+  .section-tag {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-tag::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(44px, 6vw, 80px);
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 60px;
+  }
+
+  /* ─── SKILLS ─── */
+  #skills { background: var(--surface); }
+
+  .skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .skill-group { margin-bottom: 40px; }
+  .skill-group-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .skill-bars { display: flex; flex-direction: column; gap: 16px; }
+
+  .skill-bar { }
+  .skill-bar-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .skill-bar-name { color: var(--text); }
+  .skill-bar-pct { color: var(--muted); font-size: 11px; }
+
+  .skill-bar-track {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: visible;
+    position: relative;
+  }
+  .skill-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    position: relative;
+    transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+    width: 0;
+  }
+  .skill-bar-fill::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: inherit;
+    box-shadow: 0 0 12px currentColor;
+  }
+  .fill-blue { background: linear-gradient(90deg, rgba(10,132,255,0.5), #0a84ff); }
+  .fill-green { background: linear-gradient(90deg, rgba(48,209,88,0.5), #30d158); }
+  .fill-red { background: linear-gradient(90deg, rgba(255,55,95,0.5), #ff375f); }
+  .fill-gold { background: linear-gradient(90deg, rgba(255,214,10,0.5), #ffd60a); }
+
+  /* Tech pills */
+  .tech-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .tech-pill {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 12px;
+    color: var(--muted);
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .tech-pill:hover {
+    background: rgba(10,132,255,0.08);
+    border-color: rgba(10,132,255,0.3);
+    color: var(--text);
+    transform: translateY(-2px);
+  }
+
+  /* ─── EXPERIENCE ─── */
+  #experience { }
+
+  .timeline {
+    position: relative;
+    max-width: 900px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--accent), var(--accent2), transparent);
+  }
+
+  .timeline-item {
+    padding: 0 0 56px 48px;
+    position: relative;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.6s ease;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+
+  .timeline-dot {
+    position: absolute;
+    left: -5px;
+    top: 6px;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 16px rgba(10,132,255,0.6);
+  }
+
+  .timeline-period {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .timeline-role {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .timeline-company {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .timeline-desc {
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--muted);
+    max-width: 600px;
+  }
+  .timeline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .timeline-tag {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: rgba(10,132,255,0.08);
+    color: var(--accent);
+    border: 1px solid rgba(10,132,255,0.2);
+  }
+
+  /* ─── PROJECTS ─── */
+  #projects { background: var(--surface); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .project-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  .project-card.visible { opacity: 1; transform: translateY(0); }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(10,132,255,0.06), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .project-card:hover { transform: translateY(-6px); border-color: rgba(10,132,255,0.3); }
+  .project-card:hover::before { opacity: 1; }
+
+  .project-icon {
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    position: relative;
+  }
+  .project-icon-blue { background: linear-gradient(135deg, #0a84ff22, #0a84ff44); border: 1px solid #0a84ff33; }
+  .project-icon-green { background: linear-gradient(135deg, #30d15822, #30d15844); border: 1px solid #30d15833; }
+  .project-icon-red { background: linear-gradient(135deg, #ff375f22, #ff375f44); border: 1px solid #ff375f33; }
+  .project-icon-gold { background: linear-gradient(135deg, #ffd60a22, #ffd60a44); border: 1px solid #ffd60a33; }
+  .project-icon-purple { background: linear-gradient(135deg, #bf5af222, #bf5af244); border: 1px solid #bf5af233; }
+  .project-icon-teal { background: linear-gradient(135deg, #5ac8fa22, #5ac8fa44); border: 1px solid #5ac8fa33; }
+
+  .project-name {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .project-cat {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .project-desc {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .project-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .project-stack { display: flex; gap: 6px; }
+  .stack-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+  }
+
+  /* Featured project spans 2 cols */
+  .project-card.featured { grid-column: span 2; }
+  .project-card.featured .project-desc { max-width: 500px; }
+
+  /* ─── EDUCATION ─── */
+  .edu-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 620px;
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+    opacity: 0; transform: translateY(20px);
+    transition: all 0.6s ease;
+  }
+  .edu-card.visible { opacity: 1; transform: translateY(0); }
+  .edu-icon {
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ffd60a22, #ffd60a44);
+    border: 1px solid #ffd60a33;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; flex-shrink: 0;
+  }
+  .edu-degree { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+  .edu-school { font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+  .edu-period { font-size: 12px; color: var(--muted); }
+
+  /* ─── TIMELINE BULLETS ─── */
+  .timeline-bullets { margin-top: 12px; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .timeline-bullets li { font-size: 12px; color: var(--muted); line-height: 1.7; padding-left: 18px; position: relative; }
+  .timeline-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 11px; }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    text-align: center;
+    padding: 160px 60px;
+  }
+
+  .contact-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(10,132,255,0.08), transparent 70%);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .contact-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .contact-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 8vw, 110px);
+    letter-spacing: 2px;
+    line-height: 0.95;
+    margin-bottom: 32px;
+  }
+  .contact-headline .outline {
+    -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+    color: transparent;
+  }
+
+  .contact-sub {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 500px;
+    margin: 0 auto 56px;
+    line-height: 1.8;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .contact-link:hover {
+    background: rgba(10,132,255,0.1);
+    border-color: rgba(10,132,255,0.3);
+    color: var(--text);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(10,132,255,0.15);
+  }
+  .contact-link svg { width: 18px; height: 18px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* ─── SCROLL PROGRESS ─── */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    z-index: 200;
+    transition: width 0.1s linear;
+  }
+
+  /* ─── ABOUT STRIP ─── */
+  .about-strip {
+    background: linear-gradient(135deg, rgba(10,132,255,0.06), rgba(48,209,88,0.04));
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 80px;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .about-strip.visible { opacity: 1; }
+
+  .about-item { }
+  .about-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .about-label {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* iOS device mockup */
+  .iphone-mockup {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 220px;
+    animation: fadeSlideUp 1s 0.6s ease both;
+  }
+  .iphone-frame {
+    background: #1c1c1e;
+    border-radius: 44px;
+    border: 2px solid #3a3a3c;
+    padding: 12px;
+    box-shadow:
+      0 0 0 1px #48484a,
+      0 40px 80px rgba(0,0,0,0.6),
+      inset 0 0 0 1px rgba(255,255,255,0.05);
+    position: relative;
+  }
+  .iphone-screen {
+    background: linear-gradient(160deg, #1a1a2e, #0d1117);
+    border-radius: 36px;
+    aspect-ratio: 9/19.5;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .iphone-notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 24px;
+    background: #1c1c1e;
+    border-radius: 0 0 18px 18px;
+    z-index: 2;
+  }
+  .iphone-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #0a84ff, #5ac8fa);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    animation: iconGlow 3s ease infinite;
+  }
+  @keyframes iconGlow {
+    0%,100% { box-shadow: 0 0 0 0 rgba(10,132,255,0.4); }
+    50% { box-shadow: 0 0 20px 8px rgba(10,132,255,0.2); }
+  }
+  .iphone-screen-text { font-size: 9px; color: rgba(255,255,255,0.4); letter-spacing: 1px; }
+  .iphone-home-bar {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 2px;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    section { padding: 80px 24px; }
+    #hero { padding: 0 24px; }
+    .hero-stats { display: none; }
+    .iphone-mockup { display: none; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; }
+    .skills-layout { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .about-strip { grid-template-columns: 1fr; gap: 24px; padding: 32px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+    .contact-links { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">NIRAV.DEV</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="shape shape-1"></div>
+  <div class="shape shape-2"></div>
+  <div class="shape shape-3"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Open to new opportunities</div>
+    <h1 class="hero-name">
+      <span class="line1">Nirav</span>
+      <span class="line2">Bhavsar</span>
+    </h1>
+    <p class="hero-title">
+      Lead iOS Developer · <span>Ahmedabad, India</span>
+    </p>
+    <p class="hero-desc">
+      Passionate iOS developer with 7+ years delivering scalable, high-quality mobile apps for enterprise clients. Expert in Swift, Objective-C, MVVM and VIPER. Proven track record of reducing app load times by 40%, improving team productivity by 20%, and leading projects with 1M+ downloads.
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.17 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.08 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 8 8l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 23 17"/></svg>
+        View My Work
+      </a>
+      <a href="#contact" class="btn-ghost">
+        Let's talk →
+      </a>
+    </div>
+  </div>
+
+  <!-- iPhone Mockup -->
+  <div class="iphone-mockup">
+    <div class="iphone-frame">
+      <div class="iphone-screen">
+        <div class="iphone-notch"></div>
+        <div class="iphone-icon">📱</div>
+        <div class="iphone-screen-text">SWIFT · SWIFTUI · OBJC</div>
+        <div class="iphone-home-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">7<span>+</span></div>
+      <div class="stat-label">Years of<br>Experience</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">1<span>M+</span></div>
+      <div class="stat-label">App<br>Downloads</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4.8<span>★</span></div>
+      <div class="stat-label">App Store<br>Rating</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-tag">Core Competencies</div>
+  <h2 class="section-title">Technical <br>Expertise</h2>
+
+  <div class="about-strip" id="aboutStrip">
+    <div class="about-item">
+      <div class="about-num" style="color: var(--accent)">40%</div>
+      <div class="about-label">Reduction in app load times via lazy loading &amp; background threading</div>
+    </div>
+    <div class="about-item">
+      <div class="about-num" style="color: var(--accent2)">25%</div>
+      <div class="about-label">Crash rate reduction after leading Objective-C → Swift migration</div>
+    </div>
+    <div class="about-item">
+      <div class="about-num" style="color: var(--accent3)">85%</div>
+      <div class="about-label">Code coverage achieved through unit &amp; UI test implementation</div>
+    </div>
+  </div>
+
+  <div class="skills-layout">
+    <div>
+      <div class="skill-group">
+        <div class="skill-group-label">Languages</div>
+        <div class="skill-bars">
+          <div class="skill-bar">
+            <div class="skill-bar-header"><span class="skill-bar-name">Swift</span><span class="skill-bar-pct">98%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill fill-blue" data-width="98"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-header"><span class="skill-bar-name">Objective-C</span><span class="skill-bar-pct">93%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill fill-green" data-width="93"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-label">Frameworks & UI</div>
+        <div class="skill-bars">
+          <div class="skill-bar">
+            <div class="skill-bar-header"><span class="skill-bar-name">UIKit</span><span class="skill-bar-pct">97%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill fill-blue" data-width="97"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-header"><span class="skill-bar-name">Core Data</span><span class="skill-bar-pct">90%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill fill-red" data-width="90"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-header"><span class="skill-bar-name">AVFoundation</span><span class="skill-bar-pct">88%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill fill-gold" data-width="88"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-header"><span class="skill-bar-name">Core Animation</span><span class="skill-bar-pct">92%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill fill-green" data-width="92"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-label">Architecture Patterns</div>
+        <div class="skill-bars">
+          <div class="skill-bar">
+            <div class="skill-bar-header"><span class="skill-bar-name">MVVM</span><span class="skill-bar-pct">95%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill fill-blue" data-width="95"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-header"><span class="skill-bar-name">VIPER</span><span class="skill-bar-pct">90%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill fill-red" data-width="90"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-header"><span class="skill-bar-name">MVC</span><span class="skill-bar-pct">98%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill fill-gold" data-width="98"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="skill-group-label" style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:20px;">Tools & Technologies</div>
+      <div class="tech-cloud">
+        <span class="tech-pill">Xcode</span>
+        <span class="tech-pill">Git</span>
+        <span class="tech-pill">Jira</span>
+        <span class="tech-pill">Jenkins</span>
+        <span class="tech-pill">Fastlane</span>
+        <span class="tech-pill">Firebase</span>
+        <span class="tech-pill">Cocoapods</span>
+        <span class="tech-pill">RESTful APIs</span>
+        <span class="tech-pill">GraphQL</span>
+        <span class="tech-pill">AutoLayout</span>
+        <span class="tech-pill">CoreLocation</span>
+        <span class="tech-pill">In-App Purchases</span>
+        <span class="tech-pill">Background Services</span>
+        <span class="tech-pill">Push Notifications</span>
+        <span class="tech-pill">XCTest</span>
+        <span class="tech-pill">Automation Testing</span>
+        <span class="tech-pill">Unit Testing</span>
+        <span class="tech-pill">CI/CD</span>
+        <span class="tech-pill">Agile / Scrum</span>
+        <span class="tech-pill">Version Control</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-tag">Career</div>
+  <h2 class="section-title">Work<br>Experience</h2>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Oct 2017 — Present</div>
+      <div class="timeline-role">Lead iOS Developer</div>
+      <div class="timeline-company">Stalwart IT Solutions · Ahmedabad, India</div>
+      <div class="timeline-desc">Leading enterprise iOS development with measurable impact across performance, quality, and team growth.</div>
+      <ul class="timeline-bullets">
+        <li>Lead a team of 5+ iOS developers building scalable, high-performance apps for enterprise clients in e-commerce and finance sectors.</li>
+        <li>Architected applications using Swift, UIKit, and modern design patterns (MVVM, VIPER).</li>
+        <li>Spearheaded migration of legacy Objective-C code to Swift — reducing crash rates by 25%.</li>
+        <li>Implemented unit and UI tests improving code coverage to 85%, ensuring high app stability.</li>
+        <li>Managed deployment pipelines using Jenkins and Fastlane, reducing deployment time by 30%.</li>
+        <li>Led development of rideRove with 1M+ downloads and a 4.8 ★ App Store rating.</li>
+        <li>Reduced app load times by 40% through lazy loading and background threading techniques.</li>
+        <li>Mentored junior developers, resulting in a 20% increase in overall team productivity.</li>
+      </ul>
+      <div class="timeline-tags">
+        <span class="timeline-tag">Swift</span>
+        <span class="timeline-tag">UIKit</span>
+        <span class="timeline-tag">MVVM</span>
+        <span class="timeline-tag">VIPER</span>
+        <span class="timeline-tag">Jenkins</span>
+        <span class="timeline-tag">Fastlane</span>
+        <span class="timeline-tag">Team Lead</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background: var(--accent2); box-shadow: 0 0 16px rgba(48,209,88,0.6)"></div>
+      <div class="timeline-period">Aug 2016 — Sep 2017</div>
+      <div class="timeline-role">Jr. iOS Developer</div>
+      <div class="timeline-company">Stalwart IT Solutions · Ahmedabad, India</div>
+      <div class="timeline-desc">Began iOS career building real-world apps for healthcare and entertainment clients.</div>
+      <ul class="timeline-bullets">
+        <li>Designed and developed iOS applications for clients in healthcare and entertainment industries.</li>
+        <li>Worked on UI/UX improvements, enhancing user engagement and satisfaction.</li>
+        <li>Collaborated with backend developers to integrate APIs and synchronize app data.</li>
+      </ul>
+      <div class="timeline-tags">
+        <span class="timeline-tag" style="color:var(--accent2);background:rgba(48,209,88,0.08);border-color:rgba(48,209,88,0.2)">Objective-C</span>
+        <span class="timeline-tag" style="color:var(--accent2);background:rgba(48,209,88,0.08);border-color:rgba(48,209,88,0.2)">Swift</span>
+        <span class="timeline-tag" style="color:var(--accent2);background:rgba(48,209,88,0.08);border-color:rgba(48,209,88,0.2)">MVC</span>
+        <span class="timeline-tag" style="color:var(--accent2);background:rgba(48,209,88,0.08);border-color:rgba(48,209,88,0.2)">AutoLayout</span>
+        <span class="timeline-tag" style="color:var(--accent2);background:rgba(48,209,88,0.08);border-color:rgba(48,209,88,0.2)">Core Animation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-tag">Selected Work</div>
+  <h2 class="section-title">Featured<br>Projects</h2>
+
+  <div class="projects-grid">
+    <div class="project-card featured">
+      <div class="project-icon project-icon-blue">🚗</div>
+      <div class="project-name">rideRove</div>
+      <div class="project-cat">Ride-Sharing · Enterprise · Stalwart IT Solutions</div>
+      <div class="project-desc">Flagship project and biggest achievement — a full-featured ride-sharing app with 1M+ downloads and a 4.8 ★ App Store rating. Led end-to-end development using MVVM/VIPER architecture, real-time GPS tracking with CoreLocation, and optimization techniques that cut load times by 40%. Coordinated a team of 5+ developers from architecture through to App Store delivery.</div>
+      <div class="project-meta">
+        <span>1M+ downloads · 4.8 ★ App Store</span>
+        <div class="project-stack">
+          <div class="stack-dot" style="background:#0a84ff" title="Swift"></div>
+          <div class="stack-dot" style="background:#30d158" title="CoreLocation"></div>
+          <div class="stack-dot" style="background:#ffd60a" title="MVVM/VIPER"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon project-icon-green">🛍️</div>
+      <div class="project-name">E-Commerce Platform</div>
+      <div class="project-cat">Retail · Enterprise iOS</div>
+      <div class="project-desc">Built a scalable enterprise e-commerce iOS app with In-App Purchases, push notifications, and REST API-driven product catalog synced via background services.</div>
+      <div class="project-meta">
+        <span>Enterprise Client</span>
+        <div class="project-stack">
+          <div class="stack-dot" style="background:#30d158"></div>
+          <div class="stack-dot" style="background:#0a84ff"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon project-icon-gold">💰</div>
+      <div class="project-name">Finance Dashboard App</div>
+      <div class="project-cat">Fintech · VIPER Architecture</div>
+      <div class="project-desc">Secure financial management app with biometric authentication, real-time data sync via background services, and VIPER-architected codebase achieving 85% test coverage.</div>
+      <div class="project-meta">
+        <span>Finance Sector · Enterprise</span>
+        <div class="project-stack">
+          <div class="stack-dot" style="background:#ffd60a"></div>
+          <div class="stack-dot" style="background:#ff375f"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon project-icon-red">🏥</div>
+      <div class="project-name">Healthcare iOS App</div>
+      <div class="project-cat">Healthcare · Objective-C / Swift</div>
+      <div class="project-desc">Designed and built a healthcare iOS application with patient data management, API integration, and compliance-focused UX. Delivered during Junior role at Stalwart — laid the foundation for moving into leadership.</div>
+      <div class="project-meta">
+        <span>Healthcare Sector</span>
+        <div class="project-stack">
+          <div class="stack-dot" style="background:#ff375f"></div>
+          <div class="stack-dot" style="background:#5ac8fa"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon project-icon-purple">🎬</div>
+      <div class="project-name">Entertainment Platform</div>
+      <div class="project-cat">Entertainment · AVFoundation</div>
+      <div class="project-desc">Media-rich entertainment iOS app with AVFoundation-powered video playback, silky Core Animation transitions, and GraphQL APIs for dynamic content. Focus on UI/UX to maximize engagement.</div>
+      <div class="project-meta">
+        <span>Entertainment Sector</span>
+        <div class="project-stack">
+          <div class="stack-dot" style="background:#bf5af2"></div>
+          <div class="stack-dot" style="background:#0a84ff"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon project-icon-teal">🔄</div>
+      <div class="project-name">ObjC → Swift Migration</div>
+      <div class="project-cat">Legacy Modernisation · CI/CD</div>
+      <div class="project-desc">Led complete production codebase migration from Objective-C to Swift with zero user-facing downtime — achieving a 25% crash rate reduction and modernising the CI/CD pipeline with Jenkins and Fastlane (–30% deploy time).</div>
+      <div class="project-meta">
+        <span>–25% crashes · –30% deploy time</span>
+        <div class="project-stack">
+          <div class="stack-dot" style="background:#5ac8fa"></div>
+          <div class="stack-dot" style="background:#30d158"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-tag">Academic Background</div>
+  <h2 class="section-title">Education</h2>
+  <div class="edu-card" id="eduCard">
+    <div class="edu-icon">🎓</div>
+    <div>
+      <div class="edu-degree">Bachelor of Computer Applications</div>
+      <div class="edu-school">Dharamsinh Desai Institute of Technologies</div>
+      <div class="edu-period">Jul 2012 – May 2016 · Nadiad, India</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-glow"></div>
+  <div style="position:relative;z-index:2">
+    <div class="contact-eyebrow">Let's Build Something</div>
+    <h2 class="contact-headline">
+      GET IN<br><span class="outline">TOUCH</span>
+    </h2>
+    <p class="contact-sub">
+      Based in Ahmedabad, India — open to local and remote opportunities worldwide. Whether you need a lead iOS developer, a technical architect, or a hands-on engineer to ship quality apps, let's talk.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:niravbhavsar12@gmail.com" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect width="20" height="16" x="2" y="4" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        niravbhavsar12@gmail.com
+      </a>
+      <a href="tel:+919998084964" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.17 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.08 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 8 8l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 23 17"/></svg>
+        +91 9998084964
+      </a>
+      <a href="https://linkedin.com/in/nirav-bhavsar-23122874" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+        linkedin.com/in/nirav-bhavsar
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Nirav Bhavsar</span>
+  <span>Lead iOS Developer · Stalwart IT Solutions · Ahmedabad</span>
+  <span style="color:var(--accent)">Open to opportunities</span>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0;
+  let ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.style.left = mouseX - 6 + 'px';
+    cursor.style.top = mouseY - 6 + 'px';
+  });
+
+  function animateRing() {
+    ringX += (mouseX - ringX - 20) * 0.12;
+    ringY += (mouseY - ringY - 20) * 0.12;
+    cursorRing.style.left = ringX + 'px';
+    cursorRing.style.top = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'scale(2)';
+      cursorRing.style.transform = 'scale(1.5)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'scale(1)';
+      cursorRing.style.transform = 'scale(1)';
+    });
+  });
+
+  // Scroll progress
+  window.addEventListener('scroll', () => {
+    const scrollPct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+    document.getElementById('progressBar').style.width = scrollPct + '%';
+
+    // Nav scroll state
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Animate skill bars on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+        entry.target.querySelectorAll('.timeline-item').forEach((item, i) => {
+          setTimeout(() => item.classList.add('visible'), i * 150);
+        });
+        entry.target.querySelectorAll('.project-card').forEach((card, i) => {
+          setTimeout(() => card.classList.add('visible'), i * 100);
+        });
+        if (entry.target.classList.contains('about-strip')) entry.target.classList.add('visible');
+        if (entry.target.id === 'eduCard') entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('#skills, #experience, #projects, .about-strip, #eduCard').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
